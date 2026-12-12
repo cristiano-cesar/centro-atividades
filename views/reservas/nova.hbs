@@ -1,0 +1,103 @@
+
+<div class="container mt-4">
+
+    <h1 class="mb-4">Reservar equipamento</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h5>{{equipamento.nome}}</h5>
+
+            <p>
+                <strong>Categoria:</strong> {{equipamento.categoria}}
+            </p>
+
+            <p>
+                <strong>Quantidade disponível:</strong>
+                {{equipamento.quantidade_disponivel}}
+            </p>
+
+            {{#if indisponivel}}
+
+                <div class="alert alert-warning">
+                    Este equipamento está indisponível para reserva.
+                </div>
+
+            {{else}}
+
+                <form action="/reservas/{{equipamento._id}}" method="POST">
+
+                    <div class="mb-3">
+                        <label for="data_uso" class="form-label">
+                            Data de uso
+                        </label>
+                        <input type="date"
+                               class="form-control"
+                               id="data_uso"
+                               name="data_uso"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="periodo" class="form-label">
+                            Período
+                        </label>
+                        <select class="form-select"
+                                id="periodo"
+                                name="periodo"
+                                required>
+                            <option value="">Selecione</option>
+                            <option value="MANHA">Manhã</option>
+                            <option value="TARDE">Tarde</option>
+                            <option value="NOITE">Noite</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="quantidade" class="form-label">
+                            Quantidade
+                        </label>
+                        <input type="number"
+                               class="form-control"
+                               id="quantidade"
+                               name="quantidade"
+                               min="1"
+                               max="{{equipamento.quantidade_disponivel}}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="espaco_id" class="form-label">
+                            Espaço
+                        </label>
+                        <select class="form-select"
+                                id="espaco_id"
+                                name="espaco_id"
+                                required>
+                            <option value="">Selecione um espaço</option>
+
+                            {{#each espacos}}
+                                <option value="{{this.id}}">
+                                    {{this.nome}}
+                                </option>
+                            {{/each}}
+
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        Confirmar reserva
+                    </button>
+
+                </form>
+
+            {{/if}}
+
+            <a href="/" class="btn btn-secondary mt-3">
+                Voltar à página principal
+            </a>
+
+        </div>
+    </div>
+
+</div>

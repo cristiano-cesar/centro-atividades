@@ -1,0 +1,73 @@
+
+<div class="container mt-4">
+
+    {{#if povoamentoConcluido}}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            Povoamento realizado com sucesso!
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {{/if}}
+
+    {{#if povoamentoExistente}}
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            Os bancos de dados já possuem registros. O povoamento não foi executado novamente.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {{/if}}
+
+    <h1 class="mb-4">{{title}}</h1>
+
+    {{#if equipamentos.length}}
+
+        <div class="row">
+
+            {{#each equipamentos}}
+                <div class="col-md-4 mb-4">
+
+                    <div class="card h-100 shadow-sm">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">{{this.nome}}</h5>
+
+                            <p class="card-text">
+                                <strong>Categoria:</strong> {{this.categoria}}
+                            </p>
+
+                            <p class="card-text">
+                                <strong>Quantidade disponível:</strong>
+                                {{this.quantidade_disponivel}}
+                            </p>
+
+                            <a href="/equipamentos/{{this._id}}"
+                               class="btn btn-primary">
+                                Detalhes
+                            </a>
+
+                            <a href="/reservas/{{this._id}}"
+                               class="btn btn-success">
+                                Reservar
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            {{/each}}
+
+        </div>
+
+    {{else}}
+        {{#if pesquisaRealizada}}
+            <div class="alert alert-warning">
+                Nenhum equipamento encontrado para o termo "{{termoPesquisa}}".
+            </div>
+        {{else}}
+            <div class="alert alert-info">
+                Nenhum equipamento cadastrado.
+            </div>
+        {{/if}}
+    {{/if}}
+
+</div>

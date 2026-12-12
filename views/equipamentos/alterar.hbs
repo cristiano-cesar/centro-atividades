@@ -1,0 +1,52 @@
+<div class="container mt-4">
+
+    <h1 class="mb-4">Alterar quantidade disponível</h1>
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h5 class="card-title">{{equipamento.nome}}</h5>
+
+            <p>
+                <strong>Quantidade atual:</strong>
+                {{equipamento.quantidade_disponivel}}
+            </p>
+
+            <form action="/equipamentos/alterar/{{equipamento._id}}"
+                  method="POST">
+
+                <div class="mb-3">
+
+                    <label for="quantidade_disponivel"
+                           class="form-label">
+                        Nova quantidade disponível
+                    </label>
+
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="quantidade_disponivel"
+                        name="quantidade_disponivel"
+                        value="{{equipamento.quantidade_disponivel}}"
+                        min="0"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Salvar alteração
+                </button>
+
+                <a href="/equipamentos/{{equipamento._id}}"
+                   class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

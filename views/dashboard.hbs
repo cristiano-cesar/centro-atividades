@@ -1,0 +1,83 @@
+<div class="container mt-4">
+
+    <h1 class="mb-4">Dashboard de Equipamentos</h1>
+
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Total de equipamentos</h5>
+                    <h2>{{total}}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h5 class="card-title">Indisponíveis</h5>
+                    <h2>{{indisponiveis}}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card text-dark bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title">Baixa disponibilidade</h5>
+                    <h2>{{baixaDisponibilidade}}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Disponibilidade igual ou superior a 3</h5>
+                    <h2>{{altaDisponibilidade}}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h3 class="mt-4 mb-3">Equipamentos por categoria</h3>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Categoria</th>
+                        <th>Quantidade de equipamentos</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>AUDIO</td>
+                        <td>{{audio}}</td>
+                    </tr>
+
+                    <tr>
+                        <td>VIDEO</td>
+                        <td>{{video}}</td>
+                    </tr>
+
+                    <tr>
+                        <td>INFORMATICA</td>
+                        <td>{{informatica}}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <a href="/" class="btn btn-secondary mt-3">
+        Voltar à página principal
+    </a>
+
+</div>

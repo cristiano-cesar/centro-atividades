@@ -1,0 +1,124 @@
+<div class="container mt-4">
+
+    <h1 class="mb-4">Gerenciamento de Reservas</h1>
+
+    {{#if reservas.length}}
+
+        {{#each reservas}}
+
+            <div class="card shadow-sm mb-3">
+
+                <div class="card-header">
+                    <strong>Reserva nº {{this.id}}</strong>
+                </div>
+
+                <div class="card-body">
+
+                    <p><strong>Data de criação:</strong>
+                        {{this.data_criacao}}</p>
+
+                    <p><strong>Participante:</strong>
+                        {{this.participante.nome}}</p>
+
+                    <p><strong>Espaço:</strong>
+                        {{this.espaco.nome}}</p>
+
+                    <p><strong>Equipamento:</strong>
+                        {{this.equipamento.nome}}</p>
+
+                    <p><strong>Categoria:</strong>
+                        {{this.equipamento.categoria}}</p>
+
+                    <p><strong>Data de uso:</strong>
+                        {{this.data_uso}}</p>
+
+                    <p><strong>Período:</strong>
+                        {{this.periodo}}</p>
+
+                    <p><strong>Quantidade:</strong>
+                        {{this.quantidade}}</p>
+
+                    <p><strong>Status:</strong>
+                        {{this.status}}</p>
+
+                    <p><strong>Última atualização:</strong>
+                        {{this.data_atualizacao}}</p>
+
+                    <hr>
+
+                    <strong>Alterar status:</strong>
+
+                    <div class="mt-2">
+
+                        <form action="/reservas/status/{{this.id}}" method="POST" class="d-inline">
+                            <input type="hidden" name="status" value="PENDENTE">
+                            <button type="submit" class="btn btn-warning btn-sm">
+                                Pendente
+                            </button>
+                        </form>
+
+                        <form action="/reservas/status/{{this.id}}" method="POST" class="d-inline">
+                            <input type="hidden" name="status" value="CONFIRMADA">
+                            <button type="submit" class="btn btn-success btn-sm">
+                                Confirmar
+                            </button>
+                        </form>
+
+                        <form action="/reservas/status/{{this.id}}" method="POST" class="d-inline">
+                            <input type="hidden" name="status" value="CANCELADA">
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Cancelar
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        {{/each}}
+
+    {{else}}
+
+        <div class="alert alert-info">
+            Não existem reservas cadastradas.
+        </div>
+
+    {{/if}}
+
+    <hr class="my-4">
+
+    <h2 class="mb-3">Reservas por Espaço</h2>
+
+    <div class="row">
+
+        {{#each espacos}}
+
+            <div class="col-md-4 mb-3">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">{{this.nome}}</h5>
+
+                        <p class="card-text">
+                            Total de reservas:
+                            <strong>{{this.totalReservas}}</strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {{/each}}
+
+    </div>
+
+    <a href="/" class="btn btn-secondary mt-3">
+        Voltar à página principal
+    </a>
+
+</div>

@@ -1,0 +1,66 @@
+
+<div class="container mt-4">
+
+    <h1 class="mb-4">Reserva realizada com sucesso!</h1>
+
+    <div class="alert alert-success">
+        A reserva foi registrada com status PENDENTE.
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+            Dados da reserva
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Participante:</strong>
+                {{reserva.participante.nome}}
+            </p>
+
+            <p>
+                <strong>Equipamento:</strong>
+                {{equipamento.nome}}
+            </p>
+
+            <p>
+                <strong>Categoria:</strong>
+                {{equipamento.categoria}}
+            </p>
+
+            <p>
+                <strong>Espaço:</strong>
+                {{reserva.espaco.nome}}
+            </p>
+
+            <p>
+                <strong>Data de uso:</strong>
+                {{reserva.data_uso}}
+            </p>
+
+            <p>
+                <strong>Período:</strong>
+                {{reserva.periodo}}
+            </p>
+
+            <p>
+                <strong>Quantidade:</strong>
+                {{reserva.quantidade}}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="badge bg-warning text-dark">
+                    {{reserva.status}}
+                </span>
+            </p>
+
+            <a href="/" class="btn btn-primary">
+                Voltar à página principal
+            </a>
+
+        </div>
+    </div>
+
+</div>

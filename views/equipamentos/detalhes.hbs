@@ -1,0 +1,55 @@
+<div class="container mt-4">
+
+    <h1 class="mb-4">Detalhes do equipamento</h1>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            Informações do equipamento
+        </div>
+
+        <div class="card-body">
+
+            <h4 class="card-title">{{equipamento.nome}}</h4>
+
+            <p>
+                <strong>Categoria:</strong>
+                {{equipamento.categoria}}
+            </p>
+
+            <p>
+                <strong>Quantidade disponível:</strong>
+                {{equipamento.quantidade_disponivel}}
+            </p>
+
+            <hr>
+
+            <h5>Detalhes técnicos</h5>
+
+            {{#each equipamento.detalhes}}
+                <p>
+                    <strong>{{@key}}:</strong> {{this}}
+                </p>
+            {{/each}}
+
+            <hr>
+
+            <a href="/reservas/{{equipamento._id}}"
+               class="btn btn-success">
+                Reservar
+            </a>
+
+            <a href="/equipamentos/alterar/{{equipamento._id}}"
+               class="btn btn-warning">
+                Alterar quantidade
+            </a>
+
+            <a href="/"
+               class="btn btn-secondary">
+                Voltar
+            </a>
+
+        </div>
+    </div>
+
+</div>
